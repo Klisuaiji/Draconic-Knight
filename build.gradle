@@ -1,0 +1,105 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.142'
+    id 'idea'
+}
+
+version = "$game_version-$mod_version"
+group = 'com.github.kay9.dragonmounts'
+
+base {
+    archivesName = mod_id
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    // Fast CN mirror for net.neoforged* artifacts.
+    maven { url 'https://neoforged.forgecdn.net/releases' }
+    mavenCentral()
+}
+
+sourceSets {
+    main.resources { srcDir 'src/generated/resources' }
+
+    // example addon is kept as a separate source set for reference, not shipped.
+    exampleAddon {
+        resources { srcDir 'example_addon' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+
+    accessTransformers {
+        from 'src/main/resources/META-INF/accesstransformer.cfg'
+    }
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+        configureEach {
+            logLevel = org.slf4j.event.Level.DEBUG
+        }
+    }
+
+    mods {
+        "${mod_id}" { sourceSet(sourceSets.main) }
+    }
+}
+
+tasks.withType(ProcessResources).configureEach {
+    var replaceProperties = [
+            minecraft_version      : game_version,
+            minecraft_version_range: game_version_range,
+            neo_version            : neo_version,
+            neo_version_range      : neo_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_version            : mod_version,
+            game_pack_format       : game_pack_format
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml', 'pack.mcmeta']) {
+        expand replaceProperties
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs += ['-Xmaxerrs', '50000']
+}
+
+jar {
+    // data-gen providers are not needed in release builds
+    exclude('com/github/kay9/dragonmounts/data/providers/**')
+    exclude('.cache')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    manifest {
+        attributes([
+                "Specification-Title"  : "dragonmounts",
+                "Specification-Vendor" : "Kay9",
+                "Specification-Version": "1",
+                "Implementation-Title" : project.name,
+                "Implementation-Version": project.jar.archiveVersion,
+                "Implementation-Vendor": "Kay9"
+        ])
+    }
+}
