@@ -114,7 +114,10 @@ public class HatchableEggBlock extends DragonEggBlock implements EntityBlock, Si
         if (level.getBlockEntity(pos) instanceof HatchableEggBlockEntity data)
             return Item.create(data.getBreedHolder());
 
-        return Item.create(DragonBreed.getRandom(level.registryAccess(), player.getRandom()));
+        // Never use an entity / level RandomSource here: getCloneItemStack is called from
+        // the render thread (Jade, pick-block preview) while that source is owned by the
+        // server thread, which trips ThreadingDetector on LegacyRandomSource.
+        return Item.create(DragonBreed.getRandom(level.registryAccess(), RandomSource.create()));
     }
 
     @Nullable
@@ -367,10 +370,14 @@ public class HatchableEggBlock extends DragonEggBlock implements EntityBlock, Si
 
             // ensure a breed exists for this egg. if not, assign a random one.
             // possible cause is through commands, or other unnatural means.
-            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            // verifyComponentsAfterLoad runs during ItemStack construction, which can happen
+            // on the client render thread - so only ever use a throwaway RandomSource here.
             Holder<DragonBreed> breed = stack.get(DMLRegistry.DRAGON_BREED_COMPONENT.get());
-            if (breed == null && server != null)
-                setBreed(stack, DragonBreed.getRandom(server.registryAccess(), server.overworld().getRandom()));
+            if (breed != null) return;
+
+            MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+            if (server == null) return; // client side stacks are synced together with their breed
+            setBreed(stack, DragonBreed.getRandom(server.registryAccess(), RandomSource.create()));
       }
 
         private static void setBreed(ItemStack stack, Holder<DragonBreed> breed)

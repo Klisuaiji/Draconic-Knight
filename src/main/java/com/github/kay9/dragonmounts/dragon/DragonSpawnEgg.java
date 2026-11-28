@@ -15,6 +15,7 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -52,13 +53,16 @@ public class DragonSpawnEgg extends DeferredSpawnEggItem
         // ensure a breed exists for this egg. if not, assign a random one.
         // possible cause is through commands, or other unnatural means.
         MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+        if (server == null) return; // client side stacks always carry their breed
         RegistryOps<Tag> ops = server.registryAccess().createSerializationContext(NbtOps.INSTANCE);
         Holder<DragonBreed> breed = stack.getOrDefault(DataComponents.ENTITY_DATA, CustomData.EMPTY)
                 .read(ops, DragonBreed.CODEC.fieldOf(TameableDragon.NBT_BREED))
                 .result()
                 .orElse(null);
+        // only a throwaway RandomSource: this runs during ItemStack construction, which
+        // may be on the client render thread (renderers, recipe viewers, Jade).
         if (breed == null)
-            setBreed(stack, DragonBreed.getRandom(server.registryAccess(), server.overworld().getRandom()));
+            setBreed(stack, DragonBreed.getRandom(server.registryAccess(), RandomSource.create()));
     }
 
     private static void setBreed(ItemStack stack, Holder<DragonBreed> breed)
