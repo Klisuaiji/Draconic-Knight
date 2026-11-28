@@ -7,10 +7,9 @@ import com.github.kay9.dragonmounts.dragon.abilities.Ability;
 import com.github.kay9.dragonmounts.dragon.egg.habitats.Habitat;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModLoadingContext;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLConstructModEvent;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
@@ -33,12 +32,12 @@ import static com.github.kay9.dragonmounts.DragonMountsLegacy.*;
 @Mod(DragonMountsLegacy.MOD_ID)
 public class ForgeModImpl
 {
-    public ForgeModImpl(IEventBus modBus)
+    public ForgeModImpl(IEventBus modBus, ModContainer container)
     {
         DMLRegistry.init(modBus);
 
-        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, DMLConfig.COMMON_SPEC);
-        ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, DMLConfig.CLIENT_SPEC);
+        container.registerConfig(ModConfig.Type.COMMON, DMLConfig.COMMON_SPEC);
+        container.registerConfig(ModConfig.Type.CLIENT, DMLConfig.CLIENT_SPEC);
 
         setupEvents(modBus);
     }
@@ -54,7 +53,6 @@ public class ForgeModImpl
         modBus.addListener((DataPackRegistryEvent.NewRegistry e) -> registerDatapacks(e::dataPackRegistry));
         modBus.addListener((NewRegistryEvent e) -> e.create(new RegistryBuilder<>(Ability.REGISTRY_KEY)));
         modBus.addListener((NewRegistryEvent e) -> e.create(new RegistryBuilder<>(Habitat.REGISTRY_KEY)));
-        modBus.addListener((FMLCommonSetupEvent e) -> registerEntityDataSerializers());
 
         if (FMLLoader.getDist() == Dist.CLIENT) // Client Events
         {

@@ -50,7 +50,9 @@ public class DragonBreedGoal extends BreedGoal
     protected void breed()
     {
         // Respect Mod compatibility
-        if (NeoForge.EVENT_BUS.post(new BabyEntitySpawnEvent(animal, partner, null)))
+        var spawnEvent = new BabyEntitySpawnEvent(animal, partner, null);
+        NeoForge.EVENT_BUS.post(spawnEvent);
+        if (spawnEvent.isCanceled())
         {
             // Reset the "inLove" state for the animals
             animal.setAge(6000);

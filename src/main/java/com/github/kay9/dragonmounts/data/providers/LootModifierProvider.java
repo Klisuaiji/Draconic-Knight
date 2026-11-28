@@ -19,14 +19,14 @@ class LootModifierProvider extends GlobalLootModifierProvider
 {
     LootModifierProvider(PackOutput output, String modid, CompletableFuture<HolderLookup.Provider> registries)
     {
-        super(output, modid, registries);
+        super(output, registries, modid);
     }
 
     @Override
-    protected void start(HolderLookup.Provider registry)
+    protected void start()
     {
         for (var target : DragonEggLootMod.BUILT_IN_CHANCES)
-            addWithConfigChance(target.forBreed(), target.target(), registry);
+            addWithConfigChance(target.forBreed(), target.target(), this.registries);
     }
 
     private void addWithConfigChance(ResourceKey<DragonBreed> breedId, ResourceKey<LootTable> table, HolderLookup.Provider registry)

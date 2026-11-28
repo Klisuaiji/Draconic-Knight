@@ -33,7 +33,7 @@ public class LootTableProvider extends net.minecraft.data.loot.LootTableProvider
     }
 
     @Override
-    protected void validate(Registry<LootTable> map, ValidationContext validationcontext, ProblemReporter report)
+    protected void validate(net.minecraft.core.WritableRegistry<LootTable> map, ValidationContext validationcontext, ProblemReporter.Collector report)
     {
     }
 

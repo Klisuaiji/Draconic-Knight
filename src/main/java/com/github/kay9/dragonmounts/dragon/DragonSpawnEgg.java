@@ -112,6 +112,6 @@ public class DragonSpawnEgg extends DeferredSpawnEggItem
     {
         Holder<DragonBreed> breed = stack.get(DMLRegistry.DRAGON_BREED_COMPONENT.get());
         if (breed == null || !breed.isBound()) return 0xff;
-        return (tintIndex == 0? breed.get().primaryColor() : breed.get().secondaryColor()) | (255 << 24);
+        return (tintIndex == 0? breed.value().primaryColor() : breed.value().secondaryColor()) | (255 << 24);
     }
 }

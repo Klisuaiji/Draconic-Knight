@@ -14,7 +14,6 @@ import net.minecraft.client.color.item.ItemColors;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
-import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -69,9 +68,9 @@ public class DragonMountsLegacy
         EntityRenderers.register(DMLRegistry.DRAGON.get(), DragonRenderer::new);
     }
 
-    static void registerEggModelLoader(BiConsumer<String, IGeometryLoader<DragonEggModel>> registrar)
+    static void registerEggModelLoader(BiConsumer<ResourceLocation, IGeometryLoader<DragonEggModel>> registrar)
     {
-        registrar.accept("dragon_egg", DragonEggModel.Loader.INSTANCE);
+        registrar.accept(id("dragon_egg"), DragonEggModel.Loader.INSTANCE);
     }
 
     static void registerItemColors(ItemColors colors)
@@ -112,11 +111,6 @@ public class DragonMountsLegacy
     static void registerEntityAttributes(BiConsumer<EntityType<? extends LivingEntity>, AttributeSupplier> registrar)
     {
         registrar.accept(DMLRegistry.DRAGON.get(), TameableDragon.createAttributes().build());
-    }
-
-    static void registerEntityDataSerializers()
-    {
-        EntityDataSerializers.registerSerializer(TameableDragon.DRAGON_BREED_SERIALIZER);
     }
 
     // ========================
