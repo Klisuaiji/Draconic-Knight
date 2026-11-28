@@ -12,7 +12,7 @@ Kay9Unit - Dragon Mounts: Legacy (code base this port is derived from).
 Mojang - base game and sound assets.
 '''
 authors="Draconic Knight contributors; Kay9Unit"
-description='''龙骑士 / Draconic Knight - hatch previously useless dragon eggs, foster and tame the hatchlings, breed new bloodlines and ride them.
+description='''Draconic Knight - hatch previously useless dragon eggs, foster and tame the hatchlings, breed new bloodlines and ride them.
 A NeoForge 1.21.1 continuation of Dragon Mounts: Legacy.'''
 [[dependencies.${mod_id}]]
     modId="neoforge"

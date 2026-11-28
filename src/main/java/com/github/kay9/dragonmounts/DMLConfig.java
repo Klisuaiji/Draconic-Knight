@@ -122,6 +122,13 @@ public class DMLConfig
         return CAMERA_DRIVEN_FLIGHT.get();
     }
 
+    public static final ModConfigSpec.BooleanValue EMISSIVE_GLOW_LAYER;
+
+    public static boolean emissiveGlowLayer()
+    {
+        return EMISSIVE_GLOW_LAYER.get();
+    }
+
     public static final ModConfigSpec.BooleanValue THIRD_PERSON_ON_MOUNT;
 
     public static boolean thirdPersonOnMount()
@@ -152,6 +159,12 @@ public class DMLConfig
         THIRD_PERSON_ON_MOUNT = configurator.comment(
                 "When mounting and dismounting a dragon, should the camera automatically switch third-person perspectives?")
                 .define("third_person_on_mount", true);
+
+        EMISSIVE_GLOW_LAYER = configurator.comment(
+                "Render the dragon's emissive overlay (glowing wing crystals, eyes and markings)?",
+                "This layer is full-bright by design, which shaderpacks with bloom will amplify.",
+                "Disable it if a shaderpack makes dragons look blown out.")
+                .define("emissive_glow_layer", true);
 
         configurator.pop();
 

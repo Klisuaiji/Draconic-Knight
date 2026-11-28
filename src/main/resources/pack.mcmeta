@@ -1,6 +1,6 @@
 {
     "pack": {
-        "description": "龙骑士 / Draconic Knight 资源包",
+        "description": "Draconic Knight resources",
         "pack_format": ${game_pack_format}
     }
 }

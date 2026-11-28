@@ -1,5 +1,6 @@
 package com.github.kay9.dragonmounts.client;
 
+import com.github.kay9.dragonmounts.DMLConfig;
 import com.github.kay9.dragonmounts.DragonMountsLegacy;
 import com.github.kay9.dragonmounts.data.model.DragonModelPropertiesListener;
 import com.github.kay9.dragonmounts.dragon.DragonBreed;
@@ -143,10 +144,11 @@ public class DragonRenderer extends MobRenderer<TameableDragon, DragonModel>
         @Override
         public void render(PoseStack pMatrixStack, MultiBufferSource buffer, int pPackedLight, TameableDragon dragon, float pLimbSwing, float pLimbSwingAmount, float pPartialTicks, float pAgeInTicks, float pNetHeadYaw, float pHeadPitch)
         {
-            if (dragon.deathTime == 0)
+            if (dragon.deathTime == 0 && DMLConfig.emissiveGlowLayer())
             {
                 var type = CustomRenderTypes.glow(getTextureForLayer(dragon.getBreedHolder(), LAYER_GLOW));
-                model.renderToBuffer(pMatrixStack, buffer.getBuffer(type), 0xffffff, OverlayTexture.NO_OVERLAY, -1);
+                // packedLight is a packed sky|block pair - it must come from the caller, not be faked with 0xffffff.
+                model.renderToBuffer(pMatrixStack, buffer.getBuffer(type), pPackedLight, OverlayTexture.NO_OVERLAY, -1);
             }
        }
     };
