@@ -1,0 +1,36 @@
+{
+  "abilities": [
+    {
+      "type": "draconic_knight:hot_feet"
+    }
+  ],
+  "attributes": {
+    "minecraft:generic.max_health": 75.0
+  },
+  "habitats": [
+    {
+      "type": "draconic_knight:light",
+      "light": 12
+    },
+    {
+      "type": "draconic_knight:biome",
+      "biome_tag": "minecraft:is_badlands"
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:flame"
+  },
+  "immunities": [
+    "minecraft:on_fire",
+    "minecraft:in_fire",
+    "minecraft:hot_floor",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:dragon_breath"
+  ],
+  "primary_color": "e27a35",
+  "reproduction_limit": 2,
+  "secondary_color": "663718",
+  "size_modifier": 1.05,
+  "taming_items": "minecraft:sunflower"
+}

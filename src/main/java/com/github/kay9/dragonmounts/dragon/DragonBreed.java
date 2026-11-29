@@ -152,6 +152,21 @@ public record DragonBreed(int primaryColor, int secondaryColor, Optional<Particl
         public static final ResourceKey<DragonBreed> NETHER = key("nether");
         public static final ResourceKey<DragonBreed> WATER = key("water");
 
+        // Breeds ported in from Dragon Mounts 3.
+        public static final ResourceKey<DragonBreed> STORM = key("storm");
+        public static final ResourceKey<DragonBreed> SKELETON = key("skeleton");
+        public static final ResourceKey<DragonBreed> WITHER = key("wither");
+        public static final ResourceKey<DragonBreed> ENCHANT = key("enchant");
+        public static final ResourceKey<DragonBreed> SUNLIGHT = key("sunlight");
+        public static final ResourceKey<DragonBreed> ZOMBIE = key("zombie");
+        public static final ResourceKey<DragonBreed> TERRA = key("terra");
+        public static final ResourceKey<DragonBreed> MOONLIGHT = key("moonlight");
+
+        /** Every breed shipped by the mod. Keep this in sync when adding a breed. */
+        public static final List<ResourceKey<DragonBreed>> ALL = List.of(
+                AETHER, END, FIRE, FOREST, GHOST, ICE, NETHER, WATER,
+                STORM, SKELETON, WITHER, ENCHANT, SUNLIGHT, ZOMBIE, TERRA, MOONLIGHT);
+
         private static ResourceKey<DragonBreed> key(String id)
         {
             return ResourceKey.create(REGISTRY_KEY, DragonMountsLegacy.id(id));

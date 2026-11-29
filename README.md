@@ -84,7 +84,20 @@ Raise your dragon and make it your companion.
 
 ### 🧬 Breeding & Crossbreeding
 
-Breed dragons and discover crossbreeding combinations. Crossbreeding recipes are managed through a data-driven system, making breed combinations extensible.
+Feed two tamed adult dragons and they lay an egg. When the parents form a known pair, the egg comes out as the crossbreed; otherwise it randomly inherits one parent's breed.
+
+Recipes are data-driven (`data/<namespace>/dragonmounts/cross_breeding/*.json`), and eight ship by default — the eight Dragon Mounts 3 breeds are all reachable this way:
+
+- Water + Fire → **Storm**
+- Nether + Ghost → **Skeleton**
+- Skeleton + Nether → **Wither**
+- End + Aether → **Enchantment**
+- Fire + Forest → **Sunlight**
+- Terra + Ghost → **Zombie**
+- Forest + Water → **Terra**
+- Ice + Ghost → **Moonlight**
+
+Each breed allows two breeding cycles by default; every breed now has its own `reproduction_limits` entry in `config/draconic_knight-common.toml`, so a server can raise, cap or disable breeding per breed.
 
 ### ✨ Breed Abilities
 
@@ -226,9 +239,9 @@ When reporting a problem, provide reproducible steps and attach the relevant log
 
 ### 主要功能
 
-- **龙蛋孵化：** 包含天境、末地、火焰、森林、幽灵、冰霜、下界与水栖八种龙。不同龙蛋拥有各自的孵化环境条件，包括群系、方块、光照、高度、流体以及龙息等要求。
+- **龙蛋孵化：** 共 16 种龙：天境、末地、火焰、森林、幽灵、冰霜、下界、水栖八种经典龙，加上从 Dragon Mounts 3 移植的风暴、骷髅、凋灵、附魔、阳光、僵尸、大地、月光。不同龙蛋拥有各自的孵化环境条件，包括群系、方块、光照、高度、流体以及龙息等要求；专属驯服食物也各不相同。
 - **驯服与骑乘：** 驯服幼龙、装备鞍具、控制飞行，并使用专用的第三人称骑乘视角与 HUD 提示。
-- **繁殖与杂交：** 通过数据驱动的杂交系统探索不同龙种组合。
+- **繁殖与杂交：** 喂食两条已驯服的成年龙即可产蛋；父母属于已知配对时直接产出杂交龙，否则随机继承父母之一的品种。配方数据驱动（`data/<命名空间>/dragonmounts/cross_breeding/*.json`），默认内置八条，恰好覆盖从 Dragon Mounts 3 移植的八种龙：水流+火焰→风暴、下界+幽灵→骷髅、骷髅+下界→凋灵、末地+天境→附魔、火焰+森林→阳光、大地+幽灵→僵尸、森林+水流→大地、冰霜+幽灵→月光。每个品种默认可繁殖两次，`config/draconic_knight-common.toml` 的 `reproduction_limits` 已覆盖全部 16 个品种，可按品种调整或禁用。
 - **龙种能力：** 提供霜行者、青苔足迹、雪地行走、灼热足印、凋灵足迹和水上行走等特殊能力。
 
 - **吐息武器：** 骑乘时按「龙息」键（默认 `R`，可改键），龙会在前方张开锥形吐息——火焰、冰霜、水流、气流四种，按龙种决定；单次约 2 秒，冷却 8 秒。森林、骷髅、僵尸、大地四种暂无吐息，会在动作栏提示。

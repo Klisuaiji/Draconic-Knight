@@ -196,7 +196,7 @@ public class DMLConfig
     private static ImmutableMap<String, ModConfigSpec.IntValue> defineReproLimEntries(ModConfigSpec.Builder configurator)
     {
         var lims = ImmutableMap.<String, ModConfigSpec.IntValue>builder();
-        for (var type : new ResourceKey[]{AETHER, END, FIRE, FOREST, GHOST, ICE, NETHER, WATER})
+        for (var type : ALL)
         {
             var path = type.location().getPath();
             lims.put(path, configurator.comment(

@@ -1,0 +1,30 @@
+{
+  "attributes": {
+    "minecraft:generic.armor": 4.0,
+    "minecraft:generic.max_health": 70.0
+  },
+  "habitats": [
+    {
+      "type": "draconic_knight:light",
+      "below": true,
+      "light": 7
+    },
+    {
+      "type": "draconic_knight:nearby_blocks",
+      "block_tag": "draconic_knight:zombie_dragon_habitat_blocks"
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:smoke"
+  },
+  "immunities": [
+    "minecraft:wither",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:dragon_breath"
+  ],
+  "primary_color": "6f6430",
+  "reproduction_limit": 2,
+  "secondary_color": "322d16",
+  "taming_items": "minecraft:rotten_flesh"
+}

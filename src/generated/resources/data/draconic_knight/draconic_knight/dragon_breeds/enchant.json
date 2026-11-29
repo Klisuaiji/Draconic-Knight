@@ -1,0 +1,29 @@
+{
+  "attributes": {
+    "minecraft:generic.max_health": 65.0
+  },
+  "habitats": [
+    {
+      "type": "draconic_knight:nearby_blocks",
+      "block_tag": "draconic_knight:enchant_dragon_habitat_blocks",
+      "point_multiplier": 0.8
+    },
+    {
+      "type": "draconic_knight:light",
+      "light": 4,
+      "points": 2
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:enchant"
+  },
+  "immunities": [
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:dragon_breath"
+  ],
+  "primary_color": "896091",
+  "reproduction_limit": 2,
+  "secondary_color": "3e2b41",
+  "taming_items": "minecraft:amethyst_shard"
+}

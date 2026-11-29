@@ -25,6 +25,8 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -161,7 +163,154 @@ class DragonBreedProvider extends DatapackBuiltinEntriesProvider
                             ),
                             immunities(context, DamageTypes.DROWN),
                             Optional.empty());
+
+                    // ---------------------------------------------------------------
+                    // Breeds ported from Dragon Mounts 3
+                    // ---------------------------------------------------------------
+
+                    registerPorted(context, DragonBreed.BuiltIn.STORM,
+                            0x434343,
+                            0x1e1e1e,
+                            Optional.of(ParticleTypes.ELECTRIC_SPARK),
+                            of(Attributes.MAX_HEALTH, 70d, Attributes.MOVEMENT_SPEED, 0.33d),
+                            list(),
+                            list(
+                                    new HeightHabitat(3, false, 120),
+                                    new BiomeHabitat(2, BiomeTags.IS_MOUNTAIN)
+                            ),
+                            immunities(context, DamageTypes.FALL),
+                            Optional.empty(),
+                            items(Items.COPPER_INGOT),
+                            1.05f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.SKELETON,
+                            0xaeaeb5,
+                            0x4e4e51,
+                            Optional.of(ParticleTypes.SMOKE),
+                            of(Attributes.ARMOR, 10d),
+                            list(),
+                            list(
+                                    new NearbyBlocksHabitat(0.7f, BlockTagProvider.SKELETON_DRAGON_HABITAT_BLOCKS),
+                                    new LightHabitat(2, true, 8)
+                            ),
+                            immunities(context, DamageTypes.WITHER),
+                            Optional.empty(),
+                            items(Items.BONE),
+                            1.0f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.WITHER,
+                            0x1c1e25,
+                            0x0d0e11,
+                            Optional.of(ParticleTypes.SOUL_FIRE_FLAME),
+                            of(Attributes.MAX_HEALTH, 80d, Attributes.ARMOR, 8d),
+                            list(),
+                            list(
+                                    new NearbyBlocksHabitat(0.7f, BlockTagProvider.WITHER_DRAGON_HABITAT_BLOCKS),
+                                    new BiomeHabitat(2, BiomeTags.IS_NETHER)
+                            ),
+                            immunities(context, DamageTypes.WITHER, DamageTypes.ON_FIRE, DamageTypes.IN_FIRE, DamageTypes.LAVA, DamageTypes.HOT_FLOOR),
+                            Optional.empty(),
+                            items(Items.WITHER_ROSE),
+                            1.1f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.ENCHANT,
+                            0x896091,
+                            0x3e2b41,
+                            Optional.of(ParticleTypes.ENCHANT),
+                            of(Attributes.MAX_HEALTH, 65d),
+                            list(),
+                            list(
+                                    new NearbyBlocksHabitat(0.8f, BlockTagProvider.ENCHANT_DRAGON_HABITAT_BLOCKS),
+                                    new LightHabitat(2, false, 4)
+                            ),
+                            immunities(context),
+                            Optional.empty(),
+                            items(Items.AMETHYST_SHARD),
+                            1.0f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.SUNLIGHT,
+                            0xe27a35,
+                            0x663718,
+                            Optional.of(ParticleTypes.FLAME),
+                            of(Attributes.MAX_HEALTH, 75d),
+                            list(
+                                    HotFeetAbility.INSTANCE
+                            ),
+                            list(
+                                    new LightHabitat(3, false, 12),
+                                    new BiomeHabitat(2, BiomeTags.IS_BADLANDS)
+                            ),
+                            immunities(context, DamageTypes.ON_FIRE, DamageTypes.IN_FIRE, DamageTypes.HOT_FLOOR),
+                            Optional.empty(),
+                            items(Items.SUNFLOWER),
+                            1.05f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.ZOMBIE,
+                            0x6f6430,
+                            0x322d16,
+                            Optional.of(ParticleTypes.SMOKE),
+                            of(Attributes.MAX_HEALTH, 70d, Attributes.ARMOR, 4d),
+                            list(),
+                            list(
+                                    new LightHabitat(3, true, 7),
+                                    new NearbyBlocksHabitat(0.5f, BlockTagProvider.ZOMBIE_DRAGON_HABITAT_BLOCKS)
+                            ),
+                            immunities(context, DamageTypes.WITHER),
+                            Optional.empty(),
+                            items(Items.ROTTEN_FLESH),
+                            1.0f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.TERRA,
+                            0x885f2b,
+                            0x3d2b13,
+                            Optional.of(ParticleTypes.HAPPY_VILLAGER),
+                            of(Attributes.MAX_HEALTH, 95d, Attributes.ARMOR, 12d),
+                            list(
+                                    GreenToesAbility.INSTANCE
+                            ),
+                            list(
+                                    new NearbyBlocksHabitat(0.7f, BlockTagProvider.TERRA_DRAGON_HABITAT_BLOCKS),
+                                    new HeightHabitat(1, true, 64)
+                            ),
+                            immunities(context),
+                            Optional.empty(),
+                            items(Items.APPLE),
+                            1.15f, 2, TameableDragon.BASE_GROWTH_TIME);
+
+                    registerPorted(context, DragonBreed.BuiltIn.MOONLIGHT,
+                            0x14182e,
+                            0x090b15,
+                            Optional.of(ParticleTypes.END_ROD),
+                            of(Attributes.MAX_HEALTH, 70d),
+                            list(),
+                            list(
+                                    new LightHabitat(3, true, 8),
+                                    new HeightHabitat(1, false, 80)
+                            ),
+                            immunities(context, DamageTypes.FALL),
+                            Optional.empty(),
+                            items(Items.PHANTOM_MEMBRANE),
+                            0.95f, 2, TameableDragon.BASE_GROWTH_TIME);
         });
+    }
+
+    private static void registerPorted(BootstrapContext<DragonBreed> context, ResourceKey<DragonBreed> id,
+                                       int primaryColor, int secondaryColor, Optional<ParticleOptions> hatchParticles,
+                                       Map<Holder<Attribute>, Double> attributes, List<Ability.Factory<? extends Ability>> abilities,
+                                       List<Habitat> habitats, HolderSet<DamageType> immunities, Optional<Holder<SoundEvent>> ambientSound,
+                                       HolderSet<Item> tamingItems, float sizeModifier, int reproductionLimit, int growthTime)
+    {
+        context.register(id, new DragonBreed(primaryColor, secondaryColor, hatchParticles, attributes, abilities, habitats,
+                immunities, ambientSound, BuiltInLootTables.EMPTY, growthTime, HatchableEggBlock.DEFAULT_HATCH_CHANCE,
+                sizeModifier, tamingItems, BuiltInRegistries.ITEM.getOrCreateTag(ItemTags.FISHES), Either.left(reproductionLimit)));
+    }
+
+    private static HolderSet<Item> items(Item... entries)
+    {
+        var holders = new ArrayList<Holder<Item>>();
+        for (var item : entries)
+            holders.add(BuiltInRegistries.ITEM.wrapAsHolder(item));
+        return HolderSet.direct(holders);
     }
 
     private static void registerBuiltIn(BootstrapContext<DragonBreed> context, ResourceKey<DragonBreed> id, int primaryColor, int secondaryColor, Optional<ParticleOptions> hatchParticles, Map<Holder<Attribute>, Double> attributes, List<Ability.Factory<? extends Ability>> abilities, List<Habitat> habitats, HolderSet<DamageType> immunities, Optional<Holder<SoundEvent>> ambientSound)

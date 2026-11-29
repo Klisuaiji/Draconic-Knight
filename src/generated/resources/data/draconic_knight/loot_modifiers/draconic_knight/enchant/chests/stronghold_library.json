@@ -1,0 +1,14 @@
+{
+  "type": "draconic_knight:dragon_egg_loot",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id",
+      "loot_table_id": "minecraft:chests/stronghold_library"
+    },
+    {
+      "condition": "draconic_knight:random_chance_by_config",
+      "config_chance_target": "enchant_in_stronghold_library_chance"
+    }
+  ],
+  "egg_breed": "draconic_knight:enchant"
+}

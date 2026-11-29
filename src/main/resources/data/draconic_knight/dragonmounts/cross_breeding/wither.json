@@ -1,0 +1,5 @@
+{
+  "parent1": "draconic_knight:skeleton",
+  "parent2": "draconic_knight:nether",
+  "child": "draconic_knight:wither"
+}

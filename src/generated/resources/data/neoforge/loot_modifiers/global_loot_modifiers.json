@@ -1,0 +1,21 @@
+{
+  "entries": [
+    "draconic_knight:draconic_knight/aether/chests/simple_dungeon",
+    "draconic_knight:draconic_knight/fire/chests/desert_pyramid",
+    "draconic_knight:draconic_knight/forest/chests/jungle_temple",
+    "draconic_knight:draconic_knight/ghost/chests/woodland_mansion",
+    "draconic_knight:draconic_knight/ghost/chests/abandoned_mineshaft",
+    "draconic_knight:draconic_knight/ice/chests/igloo_chest",
+    "draconic_knight:draconic_knight/nether/chests/bastion_treasure",
+    "draconic_knight:draconic_knight/water/chests/buried_treasure",
+    "draconic_knight:draconic_knight/storm/chests/shipwreck_treasure",
+    "draconic_knight:draconic_knight/skeleton/chests/abandoned_mineshaft",
+    "draconic_knight:draconic_knight/wither/chests/nether_bridge",
+    "draconic_knight:draconic_knight/enchant/chests/stronghold_library",
+    "draconic_knight:draconic_knight/sunlight/chests/desert_pyramid",
+    "draconic_knight:draconic_knight/zombie/chests/simple_dungeon",
+    "draconic_knight:draconic_knight/terra/chests/jungle_temple",
+    "draconic_knight:draconic_knight/moonlight/chests/woodland_mansion"
+  ],
+  "replace": false
+}

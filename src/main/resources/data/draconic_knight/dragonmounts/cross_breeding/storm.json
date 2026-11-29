@@ -1,0 +1,5 @@
+{
+  "parent1": "draconic_knight:water",
+  "parent2": "draconic_knight:fire",
+  "child": "draconic_knight:storm"
+}

@@ -1,0 +1,30 @@
+{
+  "attributes": {
+    "minecraft:generic.max_health": 70.0,
+    "minecraft:generic.movement_speed": 0.33
+  },
+  "habitats": [
+    {
+      "type": "draconic_knight:world_height",
+      "height": 120
+    },
+    {
+      "type": "draconic_knight:biome",
+      "biome_tag": "minecraft:is_mountain"
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:electric_spark"
+  },
+  "immunities": [
+    "minecraft:fall",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:dragon_breath"
+  ],
+  "primary_color": "434343",
+  "reproduction_limit": 2,
+  "secondary_color": "1e1e1e",
+  "size_modifier": 1.05,
+  "taming_items": "minecraft:copper_ingot"
+}

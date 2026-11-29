@@ -1,0 +1,35 @@
+{
+  "attributes": {
+    "minecraft:generic.armor": 8.0,
+    "minecraft:generic.max_health": 80.0
+  },
+  "habitats": [
+    {
+      "type": "draconic_knight:nearby_blocks",
+      "block_tag": "draconic_knight:wither_dragon_habitat_blocks",
+      "point_multiplier": 0.7
+    },
+    {
+      "type": "draconic_knight:biome",
+      "biome_tag": "minecraft:is_nether"
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:soul_fire_flame"
+  },
+  "immunities": [
+    "minecraft:wither",
+    "minecraft:on_fire",
+    "minecraft:in_fire",
+    "minecraft:lava",
+    "minecraft:hot_floor",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush",
+    "minecraft:dragon_breath"
+  ],
+  "primary_color": "1c1e25",
+  "reproduction_limit": 2,
+  "secondary_color": "d0e11",
+  "size_modifier": 1.1,
+  "taming_items": "minecraft:wither_rose"
+}
