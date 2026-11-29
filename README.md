@@ -43,16 +43,26 @@ The `dragonmounts` namespace is used by existing registry identifiers, generated
 
 Hatch dragon eggs by meeting the environmental requirements of each breed. Hatching conditions can involve biome, blocks, light level, altitude, fluids, and dragon breath.
 
-Eight built-in breeds are included:
+Sixteen built-in breeds are included. Eight are carried over from *Dragon Mounts: Legacy* (marked ★), eight were rebuilt from **Dragon Mounts 3** artwork and gameplay data:
 
-- Aether
-- End
-- Fire
-- Forest
-- Ghost
-- Ice
-- Nether
-- Water
+- ★ Aether — lays at high altitude
+- ★ End — needs dragon breath around the egg
+- ★ Fire — lava + burnable blocks, sets fire where it walks
+- ★ Forest — leaves and saplings, grows plants in its footsteps
+- ★ Ghost — undead, withers plants it walks over
+- ★ Ice — ice and snow, frost-walks and snow-steps
+- ★ Nether — nether biomes + soul blocks, fire immune
+- ★ Water — water blocks, walks on water
+- Storm — thin air (Y ≥ 120) or mountains; the fastest flyer, tamed with copper
+- Skeleton — bone blocks and darkness, tamed with bones
+- Wither — soul fire / soul blocks in the nether, withers plants, tamed with wither roses
+- Enchantment — enchanting tables, bookshelves and amethyst, tamed with amethyst shards
+- Sunlight — full daylight, burns the ground it walks on, tamed with sunflowers
+- Zombie — darkness and moss/sculk, rotten-flesh taming
+- Terra — stone, dirt and deepslate, grows plants, the heaviest armour and biggest body
+- Moonlight — night light only, frost-walks, tamed with phantom membranes
+
+Taming food is per breed (default is the fish tag), so each new dragon asks for a different treat.
 
 ### 🐉 Taming & Riding
 
@@ -155,7 +165,11 @@ Draconic Knight is based on and continues work from the following projects:
 
 - **Kay9Unit** — [Dragon Mounts: Legacy](https://github.com/Kay9Unit/Dragon-Mounts-Legacy), the codebase this project is based on.
 - **BarracudaATA / ata4** — [Dragon Mounts](https://github.com/ata4/dragon-mounts), the original project.
+- **Lintha / TheRPGAdventurer** — *Dragon Mounts 2 / 3*; source of the eight additional breeds' artwork and gameplay data.
+- **Shannieanne** (zombie & terra textures), **GundunUkan** (fire & sunlight textures).
 - **Mojang Studios** — Minecraft and its associated assets.
+
+> ⚠️ The new breeds' textures come from `DragonMounts3-1.12.2-1.6.4.jar`, whose `mcmod.info` declares **no license**. Before distributing these assets publicly, permission from the original artists (Lintha / TheRPGAdventurer et al.) should be confirmed — or the textures replaced with versions drawn for this repository. The code is unaffected.
 
 Original copyright notices are retained in the source files and license documentation. See [LICENSE.md](LICENSE.md) for the full license text and applicable terms.
 
@@ -248,7 +262,11 @@ gradlew.bat build
 
 - **Kay9Unit** — [Dragon Mounts: Legacy](https://github.com/Kay9Unit/Dragon-Mounts-Legacy)，本项目的代码基础。
 - **BarracudaATA / ata4** — [Dragon Mounts](https://github.com/ata4/dragon-mounts)，最初的原版项目。
+- **Lintha / TheRPGAdventurer** — *Dragon Mounts 2 / 3*：新增八个龙种的美术与玩法数据来源。
+- **Shannieanne**（僵尸龙、大地龙贴图）、**GundunUkan**（火焰龙、阳光龙贴图）。
 - **Mojang Studios** — Minecraft 及其相关资源。
+
+> ⚠️ 新增龙种贴图取自 `DragonMounts3-1.12.2-1.6.4.jar`，该 jar 的 `mcmod.info` **未声明许可证**。对外分发这些美术资源前需向原作者（Lintha / TheRPGAdventurer 等）确认授权，或改用本仓库自行绘制的替代贴图；代码部分不受影响。
 
 原始版权声明保留在源代码文件及许可文件中。请阅读 [LICENSE.md](LICENSE.md) 了解完整许可条款。
 

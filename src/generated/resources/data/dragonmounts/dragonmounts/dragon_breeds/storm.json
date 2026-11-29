@@ -1,0 +1,32 @@
+{
+  "primary_color": "434343",
+  "secondary_color": "1e1e1e",
+  "habitats": [
+    {
+      "type": "dragonmounts:world_height",
+      "points": 3,
+      "height": 120
+    },
+    {
+      "type": "dragonmounts:biome",
+      "biome_tag": "minecraft:is_mountain",
+      "points": 2
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:electric_spark"
+  },
+  "immunities": [
+    "minecraft:dragon_breath",
+    "minecraft:fall"
+  ],
+  "taming_items": [
+    "minecraft:copper_ingot"
+  ],
+  "size_modifier": 1.05,
+  "reproduction_limit": 2,
+  "attributes": {
+    "minecraft:generic.max_health": 70.0,
+    "minecraft:generic.movement_speed": 0.33
+  }
+}
