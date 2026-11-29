@@ -91,6 +91,17 @@ Different breeds can have distinct environmental abilities, including:
 
 These abilities are registered through a data-driven registry.
 
+### 🔥 Breath Weapon
+
+Press the **Dragon Breath** key (`R` by default, rebindable) while riding. The dragon opens a cone-shaped breath attack in front of it:
+
+- **Fire** — fire, nether, sunlight, wither breeds: ignites and burns
+- **Ice** — ice, moonlight, ghost breeds: freezing damage, stacks frost
+- **Water** — water breed: scald damage, puts out fires
+- **Air** — storm, aether, enchantment, end breeds: kinetic damage and knockback
+
+One breath lasts about two seconds, followed by an eight second cooldown. Breeds without a breath (forest, skeleton, zombie, terra) answer with an action-bar hint instead.
+
 ### 🌌 World Integration
 
 - Dragon eggs can appear in vanilla structure loot through configurable loot modifiers.
@@ -211,6 +222,8 @@ When reporting a problem, provide reproducible steps and attach the relevant log
 - **驯服与骑乘：** 驯服幼龙、装备鞍具、控制飞行，并使用专用的第三人称骑乘视角与 HUD 提示。
 - **繁殖与杂交：** 通过数据驱动的杂交系统探索不同龙种组合。
 - **龙种能力：** 提供霜行者、青苔足迹、雪地行走、灼热足印、凋灵足迹和水上行走等特殊能力。
+
+- **吐息武器：** 骑乘时按「龙息」键（默认 `R`，可改键），龙会在前方张开锥形吐息——火焰、冰霜、水流、气流四种，按龙种决定；单次约 2 秒，冷却 8 秒。森林、骷髅、僵尸、大地四种暂无吐息，会在动作栏提示。
 - **世界生成与战利品：** 通过战利品修饰符将龙蛋加入原版结构战利品；末影龙被击败后，也可以根据配置重新生成末影龙蛋。
 
 ### 安装

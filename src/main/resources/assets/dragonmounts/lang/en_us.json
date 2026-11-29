@@ -62,5 +62,7 @@
   "block.dragonmounts.dragon_egg.dragonmounts.terra": "Terra Dragon Egg",
   "dragon_breed.dragonmounts.moonlight": "Moonlight Dragon",
   "item.dragonmounts.spawn_egg.dragonmounts.moonlight": "Moonlight Dragon Spawn Egg",
-  "block.dragonmounts.dragon_egg.dragonmounts.moonlight": "Moonlight Dragon Egg"
+  "block.dragonmounts.dragon_egg.dragonmounts.moonlight": "Moonlight Dragon Egg",
+  "key.dragonmounts.dragon_breath": "Dragon Breath",
+  "mount.dragon.no_breath": "This breed has no breath weapon."
 }

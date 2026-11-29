@@ -19,6 +19,9 @@ import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.ViewportEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+import com.github.kay9.dragonmounts.network.DragonBreathPayload;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
@@ -53,6 +56,12 @@ public class ForgeModImpl
         modBus.addListener((DataPackRegistryEvent.NewRegistry e) -> registerDatapacks(e::dataPackRegistry));
         modBus.addListener((NewRegistryEvent e) -> e.create(new RegistryBuilder<>(Ability.REGISTRY_KEY)));
         modBus.addListener((NewRegistryEvent e) -> e.create(new RegistryBuilder<>(Habitat.REGISTRY_KEY)));
+
+        modBus.addListener((RegisterPayloadHandlersEvent e) ->
+        {
+            PayloadRegistrar registrar = e.registrar("1");
+            registrar.playToServer(DragonBreathPayload.TYPE, DragonBreathPayload.STREAM_CODEC, DragonBreathPayload::handle);
+        });
 
         if (FMLLoader.getDist() == Dist.CLIENT) // Client Events
         {

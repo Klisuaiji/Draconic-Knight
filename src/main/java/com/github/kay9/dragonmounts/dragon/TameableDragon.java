@@ -9,6 +9,7 @@ import com.github.kay9.dragonmounts.client.MountCameraManager;
 import com.github.kay9.dragonmounts.client.MountControlsMessenger;
 import com.github.kay9.dragonmounts.data.CrossBreedingManager;
 import com.github.kay9.dragonmounts.dragon.abilities.Ability;
+import com.github.kay9.dragonmounts.dragon.breath.DragonBreathType;
 import com.github.kay9.dragonmounts.dragon.ai.DragonBodyController;
 import com.github.kay9.dragonmounts.dragon.ai.DragonBreedGoal;
 import com.github.kay9.dragonmounts.dragon.ai.DragonFollowOwnerGoal;
@@ -94,6 +95,13 @@ public class TameableDragon extends TamableAnimal implements Saddleable, FlyingA
     public static final double BASE_HEALTH = 60;
     public static final double BASE_FOLLOW_RANGE = 16;
     public static final int BASE_KB_RESISTANCE = 1;
+    // Breath weapon
+    public static final int BREATH_DURATION = 40;        // ticks a single breath lasts
+    public static final int BREATH_COOLDOWN = 160;       // ticks before it can be used again
+    public static final double BREATH_RANGE = 14.0;
+    public static final double BREATH_RADIUS = 1.6;
+    public static final float BREATH_DAMAGE_INTERVAL = 4; // one damage tick every N breath ticks
+
     public static final float BASE_WIDTH = 2.75f; // adult sizes
     public static final float BASE_HEIGHT = 2.75f;
     public static final int BASE_REPRO_LIMIT = 2;
@@ -124,6 +132,10 @@ public class TameableDragon extends TamableAnimal implements Saddleable, FlyingA
     private float ageProgress = 1; // default to adult
     private boolean flying;
     private boolean nearGround;
+
+    private int breathTicks;
+    private int breathCooldown;
+
 
     private final GroundPathNavigation groundNavigation;
     private final FlyingPathNavigation flyingNavigation;
@@ -379,6 +391,8 @@ public class TameableDragon extends TamableAnimal implements Saddleable, FlyingA
 
             // heal randomly
             if (isAlive() && getRandom().nextFloat() < 0.001) heal(1f);
+
+            tickBreath();
         }
         else
         {
@@ -406,6 +420,84 @@ public class TameableDragon extends TamableAnimal implements Saddleable, FlyingA
 
         updateAgeProgress();
         for (var ability : getAbilities()) ability.tick(this);
+    }
+
+    /**
+     * True while the breath is on cooldown, used by the HUD/messages.
+     */
+    public int getBreathCooldown()
+    {
+        return breathCooldown;
+    }
+
+    /**
+     * Called by the server when the rider presses the breath key.
+     */
+    public void startBreath()
+    {
+        if (level().isClientSide || breathTicks > 0 || breathCooldown > 0) return;
+
+        var type = DragonBreathType.of(getBreedHolder());
+        var rider = getControllingPassenger();
+        if (type == null || rider == null)
+        {
+            if (rider instanceof Player p)
+                p.displayClientMessage(Component.translatable("mount.dragon.no_breath"), true);
+            return;
+        }
+
+        breathTicks = BREATH_DURATION;
+        breathCooldown = BREATH_COOLDOWN;
+        level().playSound(null, this, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.NEUTRAL, 1.0f, 1.4f);
+    }
+
+    private void tickBreath()
+    {
+        if (breathCooldown > 0) breathCooldown--;
+
+        if (breathTicks <= 0) return;
+
+        // dismounting cancels the breath immediately
+        if (getControllingPassenger() == null)
+        {
+            breathTicks = 0;
+            return;
+        }
+
+        breathTicks--;
+        if (breathTicks % (int) BREATH_DAMAGE_INTERVAL == 0) breathe();
+    }
+
+    private void breathe()
+    {
+        var type = DragonBreathType.of(getBreedHolder());
+        if (type == null || !(level() instanceof ServerLevel serverLevel)) return;
+
+        var dir = getLookAngle();
+        var start = getEyePosition().add(dir.scale(1.6));
+
+        // visual beam
+        for (int i = 0; i < 26; i++)
+        {
+            var p = start.add(dir.scale(i * 0.55));
+            serverLevel.sendParticles(type.particle(), p.x, p.y, p.z, 1, 0.18, 0.18, 0.18, 0.015);
+        }
+
+        var box = new AABB(start, start.add(dir.scale(BREATH_RANGE))).inflate(BREATH_RADIUS + 1.0);
+        for (var entity : serverLevel.getEntities(this, box))
+        {
+            if (!(entity instanceof LivingEntity target) || !target.isAlive()) continue;
+            if (target == this || target.getVehicle() == this) continue;
+            if (target instanceof Player owner && isOwnedBy(owner)) continue;
+
+            var center = target.position().add(0, target.getBbHeight() * 0.5, 0);
+            var rel = center.subtract(start);
+            double along = rel.dot(dir);
+            if (along < 0 || along > BREATH_RANGE) continue;
+            if (rel.subtract(dir.scale(along)).length() > BREATH_RADIUS) continue;
+
+            type.hit(this, target, dir.x, dir.z);
+        }
     }
 
     @Override

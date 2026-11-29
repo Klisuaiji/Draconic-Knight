@@ -6,6 +6,8 @@ import com.github.kay9.dragonmounts.dragon.TameableDragon;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import com.github.kay9.dragonmounts.network.DragonBreathPayload;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.minecraft.network.chat.Component;
 import org.lwjgl.glfw.GLFW;
 
@@ -17,6 +19,7 @@ public class KeyMappings
 
     public static final KeyMapping FLIGHT_DESCENT_KEY = keymap("flight_descent", GLFW.GLFW_KEY_Z);
     public static final KeyMapping CAMERA_CONTROLS = keymap("camera_flight", GLFW.GLFW_KEY_F6);
+    public static final KeyMapping BREATH_KEY = keymap("dragon_breath", GLFW.GLFW_KEY_R);
 
     @SuppressWarnings({"ConstantConditions"})
     private static KeyMapping keymap(String name, int defaultMapping)
@@ -28,11 +31,22 @@ public class KeyMappings
     {
         registrar.accept(FLIGHT_DESCENT_KEY);
         registrar.accept(CAMERA_CONTROLS);
+        registrar.accept(BREATH_KEY);
     }
 
     public static void handleKeyPress(int key, int action)
     {
         LocalPlayer player = Minecraft.getInstance().player;
+
+        if (key == BREATH_KEY.getKey().getValue()
+                && action == GLFW.GLFW_PRESS
+                && player != null
+                && player.getVehicle() instanceof TameableDragon)
+        {
+            PacketDistributor.sendToServer(new DragonBreathPayload());
+            return;
+        }
+
         if (key == CAMERA_CONTROLS.getKey().getValue()
                 && action == GLFW.GLFW_PRESS
                 && player != null

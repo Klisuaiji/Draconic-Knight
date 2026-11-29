@@ -62,5 +62,7 @@
   "block.dragonmounts.dragon_egg.dragonmounts.terra": "大地龙蛋",
   "dragon_breed.dragonmounts.moonlight": "月光龙",
   "item.dragonmounts.spawn_egg.dragonmounts.moonlight": "月光龙刷怪蛋",
-  "block.dragonmounts.dragon_egg.dragonmounts.moonlight": "月光龙蛋"
+  "block.dragonmounts.dragon_egg.dragonmounts.moonlight": "月光龙蛋",
+  "key.dragonmounts.dragon_breath": "龙息",
+  "mount.dragon.no_breath": "这个龙种没有吐息能力。"
 }
