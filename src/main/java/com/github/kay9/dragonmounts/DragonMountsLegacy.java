@@ -51,7 +51,7 @@ import java.util.function.Consumer;
  */
 public class DragonMountsLegacy
 {
-    public static final String MOD_ID = "dragonmounts";
+    public static final String MOD_ID = "draconic_knight";
     public static final Logger LOG = LogManager.getLogger(MOD_ID);
 
     public static ResourceLocation id(String path)

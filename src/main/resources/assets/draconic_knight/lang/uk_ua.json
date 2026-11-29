@@ -1,0 +1,51 @@
+{
+  "entity.draconic_knight.dragon": "Дракон",
+
+  "dragon_breed.draconic_knight.aether": "Дракон Етеру",
+  "dragon_breed.draconic_knight.fire": "Вогневий дракон",
+  "dragon_breed.draconic_knight.end": "Дракон Енду",
+  "dragon_breed.draconic_knight.forest": "Лісовий дракон",
+  "dragon_breed.draconic_knight.ghost": "Примарний дракон",
+  "dragon_breed.draconic_knight.ice": "Крижаний дракон",
+  "dragon_breed.draconic_knight.nether": "Незерський дракон",
+  "dragon_breed.draconic_knight.water": "Водяний дракон",
+
+  "item.draconic_knight.spawn_egg.draconic_knight.aether": "Яйце виклику дракона Етеру",
+  "item.draconic_knight.spawn_egg.draconic_knight.fire": "Яйце виклику вогневого дракона",
+  "item.draconic_knight.spawn_egg.draconic_knight.end": "Яйце виклику дракона Енду",
+  "item.draconic_knight.spawn_egg.draconic_knight.forest": "Яйце виклику лісового дракона",
+  "item.draconic_knight.spawn_egg.draconic_knight.ghost": "Яйце виклику примарного дракона",
+  "item.draconic_knight.spawn_egg.draconic_knight.ice": "Яйце виклику крижаного дракона",
+  "item.draconic_knight.spawn_egg.draconic_knight.nether": "Яйце виклику незерського дракона",
+  "item.draconic_knight.spawn_egg.draconic_knight.water": "Яйце виклику водяного дракона",
+
+  "block.draconic_knight.dragon_egg.change_breeds": "Режим творчості: взаємодія з драконом змінитить його породу на породу цього яйця.",
+  "block.draconic_knight.dragon_egg.desc1": "Взаємодія з драконом:",
+  "block.draconic_knight.dragon_egg.desc2": "Змінює тип породи",
+  "block.draconic_knight.dragon_egg.hatch_stage.0": "Схоже, цьому яйцю знадобиться багато часу, щоб вилупитися.",
+  "block.draconic_knight.dragon_egg.hatch_stage.1": "Як гадаєш, що може вилупитися з цього? Не схоже, що воно близьке до вилуплення.",
+  "block.draconic_knight.dragon_egg.hatch_stage.2": "Здається, воно ворушиться час від часу. Можливо, воно близьке до вилуплення.",
+  "block.draconic_knight.dragon_egg.hatch_stage.3": "Чути звуки, що долинають зсередини! Воно скоро вилупиться!",
+  "block.draconic_knight.dragon_egg.remaining_time": "Вилупиться через %s секунд.",
+
+  "block.draconic_knight.dragon_egg.draconic_knight.aether": "Яйце дракона Етеру",
+  "block.draconic_knight.dragon_egg.draconic_knight.fire": "Яйце вогневого дракона",
+  "block.draconic_knight.dragon_egg.draconic_knight.end": "Яйце дракона Енду",
+  "block.draconic_knight.dragon_egg.draconic_knight.forest": "Яйце лісового дракона",
+  "block.draconic_knight.dragon_egg.draconic_knight.ghost": "Яйце примарного дракона",
+  "block.draconic_knight.dragon_egg.draconic_knight.ice": "Яйце крижаного дракона",
+  "block.draconic_knight.dragon_egg.draconic_knight.nether": "Яйце незерського дракона",
+  "block.draconic_knight.dragon_egg.draconic_knight.water": "Яйце водяного дракона",
+
+  "key.draconic_knight.camera_flight": "Керування польотом верхового дракона",
+  "key.draconic_knight.flight_descent": "Зниження польоту верхового дракона",
+
+  "mount.dragon.vertical_controls": "Натисніть %s, щоб здійнятися та %s, щоб спуститися",
+  "mount.dragon.camera_controls.enabled": "%s тепер здіймається в напрямку вашого погляду",
+  "mount.dragon.camera_controls.disabled": "%s тепер здіймається лише по вашій команді",
+
+  "subtitles.entity.dragon.ambient": "Дракон ричить",
+  "subtitles.entity.dragon.step": "Дракон тупотить",
+  "subtitles.entity.dragon.death": "Дракон гарчить",
+  "subtitles.entity.dragon.ambient.ghost": "Дракон ричить"
+}

@@ -29,13 +29,21 @@ This project is a NeoForge 1.21.1 port and continuation based on **Dragon Mounts
 | Minecraft | **1.21.1** |
 | Mod loader | **NeoForge 21.1.265 or later** |
 | Java | **21** |
-| Mod ID | `dragonmounts` |
+| Mod ID | `draconic_knight` |
 | Current project version | `1.2.5-beta-neoforge` |
 | License | [GNU General Public License v3.0](LICENSE.md) |
 
-### Why is the Mod ID still `dragonmounts`?
+### Mod ID migration
 
-The `dragonmounts` namespace is used by existing registry identifiers, generated data, loot modifier paths, mixin configuration, and saved entity IDs. Keeping it avoids unnecessary compatibility breaks for existing worlds, datapacks, and addons. The public-facing project name has changed to **Draconic Knight**, while the technical namespace remains unchanged.
+The registry namespace is now `draconic_knight` — items, blocks, entities, breeds, abilities, loot modifiers, tags, mixin config and the config file name all moved with it.
+
+That means data from an older `dragonmounts` build does not carry over automatically:
+
+- worlds created with the old build contain entities and block entities under the `dragonmounts:` namespace;
+- datapacks that reference `dragonmounts:` ids need a find-and-replace;
+- the config file is now `config/draconic_knight-common.toml` (rename the old `dragonmounts-common.toml` and its keys follow the file, values can be copied over).
+
+Start a fresh world, or migrate with a datapack/id table if you need to keep an existing save.
 
 ## Features
 
@@ -165,7 +173,7 @@ The Gradle project also provides development run configurations:
 
 - Built for **Minecraft 1.21.1** on **NeoForge**.
 - Requires **Java 21**.
-- The mod ID and internal package namespace remain `dragonmounts` for compatibility.
+- The registry namespace is `draconic_knight`; the Java package is still `com.github.kay9.dragonmounts`.
 - This project has been tested on a NeoForge 21.1.265 dedicated server for mod loading and core dragon-related registration and initialization. This should not be interpreted as a guarantee of compatibility with every modpack or server configuration.
 
 If you encounter a bug, please include your Minecraft version, NeoForge version, Draconic Knight build, and the relevant log or crash report when opening an issue.
@@ -212,7 +220,7 @@ When reporting a problem, provide reproducible steps and attach the relevant log
 | Minecraft 版本 | **1.21.1** |
 | 模组加载器 | **NeoForge 21.1.265 或更高版本** |
 | Java | **21** |
-| Mod ID | `dragonmounts` |
+| Mod ID | `draconic_knight` |
 | 当前项目版本 | `1.2.5-beta-neoforge` |
 | 开源协议 | [GNU GPL v3.0](LICENSE.md) |
 

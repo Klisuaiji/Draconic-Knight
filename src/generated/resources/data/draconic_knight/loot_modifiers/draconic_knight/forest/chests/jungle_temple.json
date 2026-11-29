@@ -1,0 +1,14 @@
+{
+  "type": "draconic_knight:dragon_egg_loot",
+  "conditions": [
+    {
+      "condition": "forge:loot_table_id",
+      "loot_table_id": "minecraft:chests/jungle_temple"
+    },
+    {
+      "condition": "draconic_knight:random_chance_by_config",
+      "config_chance_target": "forest_in_jungle_temple_chance"
+    }
+  ],
+  "egg_breed": "draconic_knight:forest"
+}

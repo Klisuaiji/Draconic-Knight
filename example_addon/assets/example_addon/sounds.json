@@ -2,7 +2,7 @@
   "entity.dragon.ambient.example": {
     "sounds": [
       {
-        "name": "dragonmounts:entity.dragon.ambient",
+        "name": "draconic_knight:entity.dragon.ambient",
         "type": "event"
       },
       {

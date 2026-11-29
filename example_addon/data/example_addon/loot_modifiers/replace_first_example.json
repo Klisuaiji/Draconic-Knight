@@ -1,5 +1,5 @@
 {
-  "type": "dragonmounts:dragon_egg_loot",
+  "type": "draconic_knight:dragon_egg_loot",
   "egg_breed": "example_addon:example_breed",
   "replace_first": true,
   "conditions": [

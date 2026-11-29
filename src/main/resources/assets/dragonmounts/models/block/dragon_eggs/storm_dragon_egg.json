@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/dragon_egg",
-  "textures": {
-    "particle": "dragonmounts:block/storm_dragon_egg",
-    "all": "dragonmounts:block/storm_dragon_egg"
-  }
-}

@@ -1,0 +1,34 @@
+{
+  "primary_color": "aeaeb5",
+  "secondary_color": "4e4e51",
+  "habitats": [
+    {
+      "type": "draconic_knight:nearby_blocks",
+      "block_tag": "draconic_knight:skeleton_dragon_habitat_blocks",
+      "point_multiplier": 0.7
+    },
+    {
+      "type": "draconic_knight:light",
+      "points": 2,
+      "below": true,
+      "light": 8
+    }
+  ],
+  "hatch_particles": {
+    "type": "minecraft:smoke"
+  },
+  "immunities": [
+    "minecraft:wither",
+    "minecraft:dragon_breath",
+    "minecraft:cactus",
+    "minecraft:sweet_berry_bush"
+  ],
+  "taming_items": [
+    "minecraft:bone"
+  ],
+  "size_modifier": 1.0,
+  "reproduction_limit": 2,
+  "attributes": {
+    "minecraft:generic.armor": 10.0
+  }
+}

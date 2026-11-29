@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_components",
+              "include": [
+                "draconic_knight:dragon_breed",
+                "minecraft:custom_name"
+              ],
+              "source": "block_entity"
+            },
+            {
+              "block": "draconic_knight:dragon_egg",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "hatch_stage"
+              ]
+            }
+          ],
+          "name": "draconic_knight:dragon_egg"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "draconic_knight:blocks/dragon_egg"
+}

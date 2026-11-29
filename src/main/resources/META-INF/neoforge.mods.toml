@@ -31,4 +31,4 @@ A NeoForge 1.21.1 continuation of Dragon Mounts: Legacy.'''
     side="BOTH"
 
 [[mixins]]
-config="dragonmounts.mixins.json"
+config="draconic_knight.mixins.json"

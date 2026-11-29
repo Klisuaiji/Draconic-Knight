@@ -42,7 +42,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed mollis lacinia magn
     ordering="NONE"
     side="BOTH"
 [[dependencies.example_addon]]
-    modId="dragonmounts"
+    modId="draconic_knight"
     mandatory=true
     versionRange="[1.2,)"
     ordering="NONE"
