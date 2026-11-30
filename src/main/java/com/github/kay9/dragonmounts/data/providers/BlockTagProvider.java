@@ -16,16 +16,9 @@ import java.util.concurrent.CompletableFuture;
 
 class BlockTagProvider extends BlockTagsProvider
 {
-    static final TagKey<Block> FIRE_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("fire_dragon_habitat_blocks"));
     static final TagKey<Block> FOREST_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("forest_dragon_habitat_blocks"));
     static final TagKey<Block> ICE_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("ice_dragon_habitat_blocks"));
     static final TagKey<Block> NETHER_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("nether_dragon_habitat_blocks"));
-    static final TagKey<Block> WATER_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("water_dragon_habitat_blocks"));
-    static final TagKey<Block> SKELETON_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("skeleton_dragon_habitat_blocks"));
-    static final TagKey<Block> WITHER_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("wither_dragon_habitat_blocks"));
-    static final TagKey<Block> ENCHANT_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("enchant_dragon_habitat_blocks"));
-    static final TagKey<Block> ZOMBIE_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("zombie_dragon_habitat_blocks"));
-    static final TagKey<Block> TERRA_DRAGON_HABITAT_BLOCKS = BlockTags.create(DragonMountsLegacy.id("terra_dragon_habitat_blocks"));
 
     BlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup, String modid, ExistingFileHelper existingFileHelper)
     {
@@ -36,8 +29,6 @@ class BlockTagProvider extends BlockTagsProvider
     @SuppressWarnings("unchecked")
     protected void addTags(HolderLookup.Provider pProvider)
     {
-        tag(FIRE_DRAGON_HABITAT_BLOCKS)
-                .add(Blocks.FIRE, Blocks.LAVA, Blocks.MAGMA_BLOCK, Blocks.CAMPFIRE);
 
         tag(FOREST_DRAGON_HABITAT_BLOCKS)
                 .addTags(BlockTags.LEAVES, BlockTags.SAPLINGS, BlockTags.FLOWERS)
@@ -52,29 +43,11 @@ class BlockTagProvider extends BlockTagsProvider
                         Blocks.NETHER_QUARTZ_ORE, Blocks.ANCIENT_DEBRIS, Blocks.TWISTING_VINES_PLANT, Blocks.WEEPING_VINES_PLANT,
                         Blocks.SHROOMLIGHT, Blocks.NETHER_WART, Blocks.NETHER_WART_BLOCK);
 
-        tag(WATER_DRAGON_HABITAT_BLOCKS)
-                .addTags(BlockTags.CORALS, BlockTags.WALL_CORALS, BlockTags.CORAL_BLOCKS)
-                .add(Blocks.SEAGRASS, Blocks.TALL_SEAGRASS, Blocks.KELP, Blocks.KELP_PLANT, Blocks.PRISMARINE,
-                        Blocks.SEA_LANTERN, Blocks.SEA_PICKLE);
 
-        tag(SKELETON_DRAGON_HABITAT_BLOCKS)
-                .add(Blocks.BONE_BLOCK, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.SOUL_TORCH, Blocks.SOUL_LANTERN);
 
-        tag(WITHER_DRAGON_HABITAT_BLOCKS)
-                .add(Blocks.SOUL_FIRE, Blocks.SOUL_TORCH, Blocks.SOUL_LANTERN, Blocks.SOUL_CAMPFIRE, Blocks.SOUL_SAND,
-                        Blocks.SOUL_SOIL, Blocks.WITHER_ROSE);
 
-        tag(ENCHANT_DRAGON_HABITAT_BLOCKS)
-                .add(Blocks.ENCHANTING_TABLE, Blocks.BOOKSHELF, Blocks.CHISELED_BOOKSHELF, Blocks.LAPIS_BLOCK,
-                        Blocks.AMETHYST_BLOCK, Blocks.AMETHYST_CLUSTER, Blocks.LARGE_AMETHYST_BUD,
-                        Blocks.MEDIUM_AMETHYST_BUD, Blocks.SMALL_AMETHYST_BUD);
 
-        tag(ZOMBIE_DRAGON_HABITAT_BLOCKS)
-                .add(Blocks.MOSSY_COBBLESTONE, Blocks.MOSS_BLOCK, Blocks.MOSS_CARPET, Blocks.SCULK, Blocks.SCULK_VEIN);
 
-        tag(TERRA_DRAGON_HABITAT_BLOCKS)
-                .add(Blocks.STONE, Blocks.DIRT, Blocks.GRASS_BLOCK, Blocks.COARSE_DIRT, Blocks.ROOTED_DIRT,
-                        Blocks.GRAVEL, Blocks.TUFF, Blocks.DEEPSLATE);
 
 
         tag(HotFeetAbility.BURNABLES_TAG)

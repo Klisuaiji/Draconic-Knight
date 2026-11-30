@@ -6,11 +6,13 @@
   "habitats": [
     {
       "type": "draconic_knight:world_height",
-      "height": 120
+      "height": 100,
+      "points": 2
     },
     {
       "type": "draconic_knight:biome",
-      "biome_tag": "minecraft:is_mountain"
+      "biome_tag": "minecraft:is_badlands",
+      "points": 3
     }
   ],
   "hatch_particles": {

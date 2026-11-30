@@ -29,22 +29,9 @@ public class DragonEggLootMod extends LootModifier
     public record Target(ResourceKey<DragonBreed> forBreed, ResourceKey<LootTable> target, double chance) {}
     public static final Target[] BUILT_IN_CHANCES = new Target[]{
             new Target(AETHER, BuiltInLootTables.SIMPLE_DUNGEON, 0.15),
-            new Target(FIRE, BuiltInLootTables.DESERT_PYRAMID, 0.075),
             new Target(FOREST, BuiltInLootTables.JUNGLE_TEMPLE, 0.3),
-            new Target(GHOST, BuiltInLootTables.WOODLAND_MANSION, 0.2),
-            new Target(GHOST, BuiltInLootTables.ABANDONED_MINESHAFT, 0.095),
             new Target(ICE, BuiltInLootTables.IGLOO_CHEST, 0.2),
-            new Target(NETHER, BuiltInLootTables.BASTION_TREASURE, 0.35),
-            new Target(WATER, BuiltInLootTables.BURIED_TREASURE, 0.175),
-            // Dragon Mounts 3 breeds
-            new Target(STORM, BuiltInLootTables.SHIPWRECK_TREASURE, 0.15),
-            new Target(SKELETON, BuiltInLootTables.ABANDONED_MINESHAFT, 0.1),
-            new Target(WITHER, BuiltInLootTables.NETHER_BRIDGE, 0.2),
-            new Target(ENCHANT, BuiltInLootTables.STRONGHOLD_LIBRARY, 0.25),
-            new Target(SUNLIGHT, BuiltInLootTables.DESERT_PYRAMID, 0.12),
-            new Target(ZOMBIE, BuiltInLootTables.SIMPLE_DUNGEON, 0.12),
-            new Target(TERRA, BuiltInLootTables.JUNGLE_TEMPLE, 0.2),
-            new Target(MOONLIGHT, BuiltInLootTables.WOODLAND_MANSION, 0.18)
+            new Target(NETHER, BuiltInLootTables.BASTION_TREASURE, 0.35)
     };
 
     private final Holder<DragonBreed> breed;

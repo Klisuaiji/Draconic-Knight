@@ -7,7 +7,6 @@ import com.github.kay9.dragonmounts.client.DragonAnimator;
 import com.github.kay9.dragonmounts.client.KeyMappings;
 import com.github.kay9.dragonmounts.client.MountCameraManager;
 import com.github.kay9.dragonmounts.client.MountControlsMessenger;
-import com.github.kay9.dragonmounts.data.CrossBreedingManager;
 import com.github.kay9.dragonmounts.dragon.abilities.Ability;
 import com.github.kay9.dragonmounts.dragon.breath.DragonBreathType;
 import com.github.kay9.dragonmounts.dragon.ai.DragonBodyController;
@@ -946,8 +945,7 @@ public class TameableDragon extends TamableAnimal implements Saddleable, FlyingA
 
         // pick a breed to inherit from, and place hatching.
         var state = DMLRegistry.EGG_BLOCK.get().defaultBlockState().setValue(HatchableEggBlock.HATCHING, true);
-        var offSpringBreed = CrossBreedingManager.INSTANCE.getCrossBreed(getBreedHolder(), mate.getBreedHolder(), level.registryAccess());
-        if (offSpringBreed == null) offSpringBreed = getRandom().nextBoolean()? getBreedHolder() : mate.getBreedHolder();
+        var offSpringBreed = getRandom().nextBoolean()? getBreedHolder() : mate.getBreedHolder();
 
         var egg = HatchableEggBlock.place(level, blockPosition(), state, offSpringBreed);
 

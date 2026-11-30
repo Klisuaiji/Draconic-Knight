@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/dragon_egg",
-  "textures": {
-    "particle": "draconic_knight:block/moonlight_dragon_egg",
-    "all": "draconic_knight:block/moonlight_dragon_egg"
-  }
-}

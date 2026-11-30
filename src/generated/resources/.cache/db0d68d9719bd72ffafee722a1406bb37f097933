@@ -1,6 +1,4 @@
-// 1.21.1	2026-11-29T11:00:41.734177912	Tags for minecraft:block mod id draconic_knight
-72d87d264b5c94ef901ac71b717a23d8e4b4fbc8 data/draconic_knight/tags/block/enchant_dragon_habitat_blocks.json
-4ef8e409b5180a94fdb0ff052b94214e533c9bd2 data/draconic_knight/tags/block/fire_dragon_habitat_blocks.json
+// 1.21.1	2026-11-30T23:22:12.843540006	Tags for minecraft:block mod id draconic_knight
 b07f550717543f4109ec2ccd99a783d4af9abb89 data/draconic_knight/tags/block/forest_dragon_habitat_blocks.json
 e4db2cd1f9577a428dffa7dee7d1249d46dbcf46 data/draconic_knight/tags/block/hot_feet_burnables.json
 41297dc5d6cb4f38f3432511574a09cf7562b002 data/draconic_knight/tags/block/ice_dragon_habitat_blocks.json
@@ -8,8 +6,3 @@ c31361b6a894b18d2cfa61f07ef0ddc0a51d6a3b data/draconic_knight/tags/block/nether_
 e20d63cec88365c67f1d69890edca5392f13af45 data/draconic_knight/tags/block/reaper_plant_death.json
 22d2a6dc9ecf65c5181bd3e09c44d9c2e587652d data/draconic_knight/tags/block/reaper_plant_destruction.json
 ff22ba9824374b4e9051491299ad94880fcb1703 data/draconic_knight/tags/block/reaper_transform.json
-45efdce3bd6dc8e3ec8d3faf68260c49a56974e7 data/draconic_knight/tags/block/skeleton_dragon_habitat_blocks.json
-95680435ac35ed3a7c0a0e29bd696f9d6c46aa6a data/draconic_knight/tags/block/terra_dragon_habitat_blocks.json
-d2608214a9a5f0937ea0364e49ba75cf9912f152 data/draconic_knight/tags/block/water_dragon_habitat_blocks.json
-50b0bc160a7f30cada2d85eb2a02dfd838868bfb data/draconic_knight/tags/block/wither_dragon_habitat_blocks.json
-88c707765c69f2ebd16d062437e4c3da10826f2d data/draconic_knight/tags/block/zombie_dragon_habitat_blocks.json

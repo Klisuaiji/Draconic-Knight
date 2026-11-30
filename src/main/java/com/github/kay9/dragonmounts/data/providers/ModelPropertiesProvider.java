@@ -24,9 +24,9 @@ public class ModelPropertiesProvider implements DataProvider
     public CompletableFuture<?> run(CachedOutput pOutput)
     {
         return CompletableFuture.allOf(
-                save(pOutput, DragonBreed.BuiltIn.FIRE.location().getPath(), new DragonModel.Properties(false, false, false)),
-                save(pOutput, DragonBreed.BuiltIn.GHOST.location().getPath(), new DragonModel.Properties(true, false, true)),
-                save(pOutput, DragonBreed.BuiltIn.WATER.location().getPath(), new DragonModel.Properties(true, true, false)));
+                save(pOutput, DragonBreed.BuiltIn.FOREST.location().getPath(), new DragonModel.Properties(false, false, false)),
+                save(pOutput, DragonBreed.BuiltIn.ICE.location().getPath(), new DragonModel.Properties(true, false, true)),
+                save(pOutput, DragonBreed.BuiltIn.NETHER.location().getPath(), new DragonModel.Properties(true, true, false)));
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String id, DragonModel.Properties instance)

@@ -51,26 +51,16 @@ Start a fresh world, or migrate with a datapack/id table if you need to keep an 
 
 Hatch dragon eggs by meeting the environmental requirements of each breed. Hatching conditions can involve biome, blocks, light level, altitude, fluids, and dragon breath.
 
-Sixteen built-in breeds are included. Eight are carried over from *Dragon Mounts: Legacy* (marked ★), eight were rebuilt from **Dragon Mounts 3** artwork and gameplay data:
+Six breeds are implemented, one for each planned acquisition chain:
 
-- ★ Aether — lays at high altitude
-- ★ End — needs dragon breath around the egg
-- ★ Fire — lava + burnable blocks, sets fire where it walks
-- ★ Forest — leaves and saplings, grows plants in its footsteps
-- ★ Ghost — undead, withers plants it walks over
-- ★ Ice — ice and snow, frost-walks and snow-steps
-- ★ Nether — nether biomes + soul blocks, fire immune
-- ★ Water — water blocks, walks on water
-- Storm — thin air (Y ≥ 120) or mountains; the fastest flyer, tamed with copper
-- Skeleton — bone blocks and darkness, tamed with bones
-- Wither — soul fire / soul blocks in the nether, withers plants, tamed with wither roses
-- Enchantment — enchanting tables, bookshelves and amethyst, tamed with amethyst shards
-- Sunlight — full daylight, burns the ground it walks on, tamed with sunflowers
-- Zombie — darkness and moss/sculk, rotten-flesh taming
-- Terra — stone, dirt and deepslate, grows plants, the heaviest armour and biggest body
-- Moonlight — night light only, frost-walks, tamed with phantom membranes
+- **Ender Dragon** — the Ender Dragon's egg teleports away when clicked; a breath compass points to an outer-island nest guarded by a nightmare dragon
+- **Netherfire Dragon** — sealed vaults under nether lava lakes, located with treasure maps from nether fortress loot
+- **Nature Spirit Dragon** — nests in jungle canopy giants; the whole nest turns hostile when the egg is taken
+- **Frost Dragon** — ancient wreck holds the egg, deep under the sea
+- **Gravelwind Dragon** — several sparse nests on badlands peaks
+- **Sky Realm Dragon** — a dedicated sky dimension above the overworld, guarded by a sky emperor
 
-Taming food is per breed (default is the fish tag), so each new dragon asks for a different treat.
+Taming food is per breed (default is the fish tag), so each dragon asks for a different treat. Full acquisition chains, structures and bosses are tracked in the development plan.
 
 ### 🐉 Taming & Riding
 
@@ -82,22 +72,11 @@ Raise your dragon and make it your companion.
 - Use a dedicated third-person riding camera.
 - Receive riding-related HUD hints.
 
-### 🧬 Breeding & Crossbreeding
+### 🧬 Breeding
 
-Feed two tamed adult dragons and they lay an egg. When the parents form a known pair, the egg comes out as the crossbreed; otherwise it randomly inherits one parent's breed.
+Feed two tamed adult dragons and they lay an egg, which randomly inherits one parent's breed. Crossbreeding has been removed with the six-breed redesign: every egg has exactly one intended acquisition path, so mass-breeding would bypass it.
 
-Recipes are data-driven (`data/<namespace>/dragonmounts/cross_breeding/*.json`), and eight ship by default — the eight Dragon Mounts 3 breeds are all reachable this way:
-
-- Water + Fire → **Storm**
-- Nether + Ghost → **Skeleton**
-- Skeleton + Nether → **Wither**
-- End + Aether → **Enchantment**
-- Fire + Forest → **Sunlight**
-- Terra + Ghost → **Zombie**
-- Forest + Water → **Terra**
-- Ice + Ghost → **Moonlight**
-
-Each breed allows two breeding cycles by default; every breed now has its own `reproduction_limits` entry in `config/draconic_knight-common.toml`, so a server can raise, cap or disable breeding per breed.
+Reproduction limits are per breed in `config/draconic_knight-common.toml` (`reproduction_limits`). Each breed allows two cycles by default; set the value to 0 to disable breeding for that breed entirely.
 
 ### ✨ Breed Abilities
 
@@ -239,9 +218,9 @@ When reporting a problem, provide reproducible steps and attach the relevant log
 
 ### 主要功能
 
-- **龙蛋孵化：** 共 16 种龙：天境、末地、火焰、森林、幽灵、冰霜、下界、水栖八种经典龙，加上从 Dragon Mounts 3 移植的风暴、骷髅、凋灵、附魔、阳光、僵尸、大地、月光。不同龙蛋拥有各自的孵化环境条件，包括群系、方块、光照、高度、流体以及龙息等要求；专属驯服食物也各不相同。
+- **龙蛋孵化：** 当前实现六种龙，每一种对应一条获取链：末影龙（蛋被点击即传送，靠龙息指针找到外岛龙巢，击败末影魇龙取蛋）、下界火龙（下界岩浆湖下方的密闭腔室，靠下界要塞藏宝图指路）、自然灵龙（丛林巨树冠层的巢，偷蛋会激怒整巢）、寒冰龙（深海沉船中的古龙遗骸）、砾风龙（恶地高山的多个巢穴）、天域龙（主世界上方的天域维度，由天域帝龙看守）。完整的获取链、结构与 Boss 见开发规划。
 - **驯服与骑乘：** 驯服幼龙、装备鞍具、控制飞行，并使用专用的第三人称骑乘视角与 HUD 提示。
-- **繁殖与杂交：** 喂食两条已驯服的成年龙即可产蛋；父母属于已知配对时直接产出杂交龙，否则随机继承父母之一的品种。配方数据驱动（`data/<命名空间>/dragonmounts/cross_breeding/*.json`），默认内置八条，恰好覆盖从 Dragon Mounts 3 移植的八种龙：水流+火焰→风暴、下界+幽灵→骷髅、骷髅+下界→凋灵、末地+天境→附魔、火焰+森林→阳光、大地+幽灵→僵尸、森林+水流→大地、冰霜+幽灵→月光。每个品种默认可繁殖两次，`config/draconic_knight-common.toml` 的 `reproduction_limits` 已覆盖全部 16 个品种，可按品种调整或禁用。
+- **繁殖：** 喂食两条已驯服的成年龙即可产蛋，蛋随机继承父母之一的品种。杂交玩法已随六龙重构移除——每种蛋都只有一条设计好的获取路径，量产会绕过它。每个品种默认可繁殖两次，可在 `config/draconic_knight-common.toml` 的 `reproduction_limits` 里按品种调整，设为 0 即完全禁用该品种繁殖。
 - **龙种能力：** 提供霜行者、青苔足迹、雪地行走、灼热足印、凋灵足迹和水上行走等特殊能力。
 
 - **吐息武器：** 骑乘时按「龙息」键（默认 `R`，可改键），龙会在前方张开锥形吐息——火焰、冰霜、水流、气流四种，按龙种决定；单次约 2 秒，冷却 8 秒。森林、骷髅、僵尸、大地四种暂无吐息，会在动作栏提示。

@@ -1,7 +1,6 @@
 package com.github.kay9.dragonmounts;
 
 import com.github.kay9.dragonmounts.client.*;
-import com.github.kay9.dragonmounts.data.CrossBreedingManager;
 import com.github.kay9.dragonmounts.data.model.DragonModelPropertiesListener;
 import com.github.kay9.dragonmounts.dragon.DragonBreed;
 import com.github.kay9.dragonmounts.dragon.DragonSpawnEgg;
@@ -94,7 +93,6 @@ public class DragonMountsLegacy
 
     static void registerReloadListeners(Consumer<PreparableReloadListener> registrar)
     {
-        registrar.accept(CrossBreedingManager.INSTANCE);
     }
 
     static void registerDatapacks(TriConsumer<ResourceKey<Registry<DragonBreed>>, Codec<DragonBreed>, Codec<DragonBreed>> registrar)

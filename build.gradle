@@ -19,6 +19,13 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    // GeckoLib 4.9.5 (1.21.1 / NeoForge).
+    // compileOnly for now: animation/geo models are being authored, nothing renders through it yet,
+    // so the jar does not need GeckoLib present at runtime until the renderer switch lands.
+    compileOnly 'software.bernie.geckolib:geckolib-neoforge-1.21.1:4.9.5'
+}
+
 sourceSets {
     main.resources { srcDir 'src/generated/resources' }
 
