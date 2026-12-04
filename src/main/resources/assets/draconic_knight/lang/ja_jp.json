@@ -1,45 +1,38 @@
 {
   "entity.draconic_knight.dragon": "ドラゴン",
-
   "dragon_breed.draconic_knight.aether": "エーテルドラゴン",
-  "dragon_breed.draconic_knight.fire": "ファイアドラゴン",
   "dragon_breed.draconic_knight.end": "エンドドラゴン",
   "dragon_breed.draconic_knight.forest": "フォレスとドラゴン",
-  "dragon_breed.draconic_knight.ghost": "ゴーストドラゴン",
   "dragon_breed.draconic_knight.ice": "アイスドラゴン",
   "dragon_breed.draconic_knight.nether": "ネザードラゴン",
-  "dragon_breed.draconic_knight.water": "ウォータードラゴン",
-
   "item.draconic_knight.spawn_egg.draconic_knight.aether": "エーテルドラゴンのスポーンエッグ",
-  "item.draconic_knight.spawn_egg.draconic_knight.fire": "ファイアドラゴンのスポーンエッグ",
   "item.draconic_knight.spawn_egg.draconic_knight.end": "エンドドラゴンのスポーンエッグ",
   "item.draconic_knight.spawn_egg.draconic_knight.forest": "フォレストドラゴンのスポーンエッグ",
-  "item.draconic_knight.spawn_egg.draconic_knight.ghost": "ゴーストドラゴンのスポーンエッグ",
   "item.draconic_knight.spawn_egg.draconic_knight.ice": "アイスドラゴンのスポーンエッグ",
   "item.draconic_knight.spawn_egg.draconic_knight.nether": "ネザードラゴンのスポーンエッグ",
-  "item.draconic_knight.spawn_egg.draconic_knight.water": "ウォータードラゴンのスポーンエッグ",
-
   "block.draconic_knight.dragon_egg.remaining_time": "%s秒以内に孵化します。",
-  "block.draconic_knight.dragon_egg.change_breeds": "クリエイティブモード：ドラゴンと対話することでドラゴンの品種がこの卵の品種に代わります。",
-
+  "block.draconic_knight.dragon_egg.hatch_stage.0": "この卵が孵るまでにはまだ時間がかかりそうだ。",
+  "block.draconic_knight.dragon_egg.hatch_stage.1": "何が孵るのだろう？まだ孵りそうにない。",
+  "block.draconic_knight.dragon_egg.hatch_stage.2": "ときどき動いているようだ。もうすぐ孵るかもしれない。",
+  "block.draconic_knight.dragon_egg.hatch_stage.3": "中から音が聞こえる！まもなく孵る！",
   "block.draconic_knight.dragon_egg.draconic_knight.aether": "エーテルドラゴンの卵",
-  "block.draconic_knight.dragon_egg.draconic_knight.fire": "ファイアドラゴンの卵",
   "block.draconic_knight.dragon_egg.draconic_knight.end": "エンドドラゴンの卵",
   "block.draconic_knight.dragon_egg.draconic_knight.forest": "フォレストドラゴンの卵",
-  "block.draconic_knight.dragon_egg.draconic_knight.ghost": "ゴーストドラゴンの卵",
   "block.draconic_knight.dragon_egg.draconic_knight.ice": "アイスドラゴンの卵",
   "block.draconic_knight.dragon_egg.draconic_knight.nether": "ネザードラゴンの卵",
-  "block.draconic_knight.dragon_egg.draconic_knight.water": "ウォータードラゴンの卵",
-
+  "key.category.draconic_knight": "Dragon Mounts",
   "key.draconic_knight.flight_descent": "Dragon Mount フライト降下",
   "key.draconic_knight.camera_flight": "Dragon Mount フライトコマンド",
-
   "mount.dragon.vertical_controls": "%sで上昇し%sで降下します",
   "mount.dragon.camera_controls.enabled": "%sはあなたの方へ向かって上昇していきます",
   "mount.dragon.camera_controls.disabled": "%sはあなたのコマンドでのみ上昇するようになりました",
-
   "subtitles.entity.dragon.ambient": "ドラゴンが話す",
   "subtitles.entity.dragon.step": "ドラゴンが踏み鳴らす",
   "subtitles.entity.dragon.death": "ドラゴンの金切り声",
-  "subtitles.entity.dragon.ambient.ghost": "ドラゴンが話す"
+  "dragon_breed.draconic_knight.storm": "グラベルウィンドドラゴン",
+  "item.draconic_knight.spawn_egg.draconic_knight.storm": "グラベルウィンドドラゴンのスポーンエッグ",
+  "block.draconic_knight.dragon_egg.draconic_knight.storm": "グラベルウィンドドラゴンの卵",
+  "key.draconic_knight.dragon_breath": "ドラゴンブレス",
+  "mount.dragon.no_breath": "この品種はブレスを持たない。",
+  "block.draconic_knight.dragon_egg": "ドラゴンの卵"
 }

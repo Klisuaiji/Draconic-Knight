@@ -7,40 +7,41 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
 /**
- * The four breath weapons a dragon can use while ridden.
+ * The breath weapon a dragon can use while ridden.
  * <p>
- * Which breath a dragon has is bound to its breed id, so no extra data is needed in the breed json
- * and existing packs stay compatible.
+ * Every shipped breed has exactly one, bound to its breed id, so no extra data is needed in the
+ * breed json and third-party packs simply opt out (a breed without an entry has no breath).
  */
 public enum DragonBreathType
 {
-    FIRE,
-    ICE,
-    WATER,
-    AIR;
+    /** Ender dragon: armour-piercing dragon breath. */
+    ENDER,
+    /** Netherfire dragon: fire and lingering burn. */
+    NETHER_FIRE,
+    /** Nature spirit dragon: poison plus hunger. */
+    POISON,
+    /** Frost dragon: freezing damage and slowed movement. */
+    FROST,
+    /** Gravelwind dragon: gale that shoves targets away. */
+    GALE,
+    /** Sky realm dragon: lightning strike plus a shockwave. */
+    SKY;
 
-    private static final Map<ResourceLocation, DragonBreathType> BY_BREED = Map.ofEntries(
-            Map.entry(DragonMountsLegacy.id("fire"), FIRE),
-            Map.entry(DragonMountsLegacy.id("nether"), FIRE),
-            Map.entry(DragonMountsLegacy.id("sunlight"), FIRE),
-            Map.entry(DragonMountsLegacy.id("wither"), FIRE),
-
-            Map.entry(DragonMountsLegacy.id("ice"), ICE),
-            Map.entry(DragonMountsLegacy.id("moonlight"), ICE),
-            Map.entry(DragonMountsLegacy.id("ghost"), ICE),
-
-            Map.entry(DragonMountsLegacy.id("water"), WATER),
-
-            Map.entry(DragonMountsLegacy.id("storm"), AIR),
-            Map.entry(DragonMountsLegacy.id("aether"), AIR),
-            Map.entry(DragonMountsLegacy.id("enchant"), AIR),
-            Map.entry(DragonMountsLegacy.id("end"), AIR)
+    private static final Map<ResourceLocation, DragonBreathType> BY_BREED = Map.of(
+            DragonMountsLegacy.id("end"), ENDER,
+            DragonMountsLegacy.id("nether"), NETHER_FIRE,
+            DragonMountsLegacy.id("forest"), POISON,
+            DragonMountsLegacy.id("ice"), FROST,
+            DragonMountsLegacy.id("storm"), GALE,
+            DragonMountsLegacy.id("aether"), SKY
     );
 
     @Nullable
@@ -54,10 +55,12 @@ public enum DragonBreathType
     {
         return switch (this)
         {
-            case FIRE -> ParticleTypes.FLAME;
-            case ICE -> ParticleTypes.SNOWFLAKE;
-            case WATER -> ParticleTypes.SPLASH;
-            case AIR -> ParticleTypes.CLOUD;
+            case ENDER -> ParticleTypes.DRAGON_BREATH;
+            case NETHER_FIRE -> ParticleTypes.FLAME;
+            case POISON -> ParticleTypes.ITEM_SLIME;
+            case FROST -> ParticleTypes.SNOWFLAKE;
+            case GALE -> ParticleTypes.CLOUD;
+            case SKY -> ParticleTypes.ELECTRIC_SPARK;
         };
     }
 
@@ -69,25 +72,34 @@ public enum DragonBreathType
         var sources = dragon.damageSources();
         switch (this)
         {
-            case FIRE ->
+            case ENDER -> target.hurt(sources.dragonBreath(), 4f);
+            case NETHER_FIRE ->
             {
                 target.hurt(sources.inFire(), 4f);
                 target.igniteForSeconds(5);
             }
-            case ICE ->
+            case POISON ->
+            {
+                target.hurt(sources.magic(), 2f);
+                target.addEffect(new MobEffectInstance(MobEffects.POISON, 120, 0), dragon);
+                target.addEffect(new MobEffectInstance(MobEffects.HUNGER, 200, 1), dragon);
+            }
+            case FROST ->
             {
                 target.hurt(sources.freeze(), 3f);
                 target.setTicksFrozen(Math.min(target.getTicksRequiredToFreeze(), target.getTicksFrozen() + 60));
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1), dragon);
             }
-            case WATER ->
+            case GALE ->
             {
-                target.hurt(sources.drown(), 3f);
-                target.extinguishFire();
+                target.hurt(sources.flyIntoWall(), 2f);
+                target.push(dirX * 1.4, 0.5, dirZ * 1.4);
+                target.hurtMarked = true;
             }
-            case AIR ->
+            case SKY ->
             {
-                target.hurt(sources.flyIntoWall(), 3f);
-                target.push(dirX * 0.9, 0.35, dirZ * 0.9);
+                target.hurt(sources.lightningBolt(), 4f);
+                target.push(dirX * 0.6, 0.3, dirZ * 0.6);
                 target.hurtMarked = true;
             }
         }

@@ -25,7 +25,7 @@
     "minecraft:dragon_breath"
   ],
   "primary_color": "434343",
-  "reproduction_limit": 2,
+  "reproduction_limit": "config:storm",
   "secondary_color": "1e1e1e",
   "size_modifier": 1.05,
   "taming_items": "minecraft:copper_ingot"

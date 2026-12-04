@@ -55,7 +55,6 @@ public class DMLRegistry
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGON_AMBIENT_SOUND = sound("entity.dragon.ambient");
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGON_STEP_SOUND = sound("entity.dragon.step");
     public static final DeferredHolder<SoundEvent, SoundEvent> DRAGON_DEATH_SOUND = sound("entity.dragon.death");
-    public static final DeferredHolder<SoundEvent, SoundEvent> GHOST_DRAGON_AMBIENT = sound("entity.dragon.ambient.ghost");
 
     public static final DeferredHolder<EntityType<?>, EntityType<TameableDragon>> DRAGON = register("dragon", Registries.ENTITY_TYPE, () -> EntityType.Builder.of(TameableDragon::new, MobCategory.CREATURE).sized(TameableDragon.BASE_WIDTH, TameableDragon.BASE_HEIGHT).eyeHeight(3.375f).clientTrackingRange(10).updateInterval(3).build(DragonMountsLegacy.MOD_ID + ":dragon"));
 

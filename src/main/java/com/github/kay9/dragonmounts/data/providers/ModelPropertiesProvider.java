@@ -24,9 +24,19 @@ public class ModelPropertiesProvider implements DataProvider
     public CompletableFuture<?> run(CachedOutput pOutput)
     {
         return CompletableFuture.allOf(
+                // Properties(middleTailScales, tailHorns, thinLegs)
+                // End: slender silhouette, horned tail, narrow legs.
+                save(pOutput, DragonBreed.BuiltIn.END.location().getPath(), new DragonModel.Properties(false, true, true)),
+                // Forest: baseline stocky body.
                 save(pOutput, DragonBreed.BuiltIn.FOREST.location().getPath(), new DragonModel.Properties(false, false, false)),
+                // Ice: scaled tail, thin legs.
                 save(pOutput, DragonBreed.BuiltIn.ICE.location().getPath(), new DragonModel.Properties(true, false, true)),
-                save(pOutput, DragonBreed.BuiltIn.NETHER.location().getPath(), new DragonModel.Properties(true, true, false)));
+                // Nether: the heaviest build, scales and horns.
+                save(pOutput, DragonBreed.BuiltIn.NETHER.location().getPath(), new DragonModel.Properties(true, true, false)),
+                // Storm: light-boned flyer.
+                save(pOutput, DragonBreed.BuiltIn.STORM.location().getPath(), new DragonModel.Properties(false, false, true)),
+                // Sky realm: imperial build, scales and horns.
+                save(pOutput, DragonBreed.BuiltIn.AETHER.location().getPath(), new DragonModel.Properties(true, true, false)));
     }
 
     private CompletableFuture<?> save(CachedOutput cache, String id, DragonModel.Properties instance)

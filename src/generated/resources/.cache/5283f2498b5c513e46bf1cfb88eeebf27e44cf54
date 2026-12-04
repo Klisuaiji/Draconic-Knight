@@ -1,4 +1,7 @@
-// 1.21.1	2026-11-30T23:22:12.849052808	draconic_knight: Dragon Model Properties
+// 1.21.1	2026-12-04T23:15:54.474359977	draconic_knight: Dragon Model Properties
+f19b8d990b065aa3829244bf079f967117bb2031 assets/draconic_knight/models/entity/dragon/breed/properties/aether.json
+cb5f63e5adedfd748bd23eaf89a97a6e946cca3f assets/draconic_knight/models/entity/dragon/breed/properties/end.json
 c4534ba1c7656f9186a4e57de389260b6ccb572c assets/draconic_knight/models/entity/dragon/breed/properties/forest.json
 c31c62126135a797d15e81501764e10b1d7a34a0 assets/draconic_knight/models/entity/dragon/breed/properties/ice.json
 f19b8d990b065aa3829244bf079f967117bb2031 assets/draconic_knight/models/entity/dragon/breed/properties/nether.json
+de416db35bcad51efd7e79eddc30d70edf43895b assets/draconic_knight/models/entity/dragon/breed/properties/storm.json

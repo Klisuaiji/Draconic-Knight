@@ -9,12 +9,11 @@ displayName="${mod_name}"
 credits='''
 ata4 / BarracudaATA - original Dragon Mounts project and idea.
 Kay9Unit - Dragon Mounts: Legacy (code base this port is derived from).
-Lintha, TheRPGAdventurer - Dragon Mounts 2/3; eight additional breeds and their textures are derived from that jar.
-Shannieanne - zombie and terra dragon textures. GundunUkan - fire and sunlight dragon textures.
+Lintha, TheRPGAdventurer - Dragon Mounts 2/3; the gravelwind dragon and its texture are derived from that jar.
 Mojang - base game and sound assets.
 '''
 authors="Draconic Knight contributors; Kay9Unit"
-description='''Draconic Knight - hatch previously useless dragon eggs, foster and tame the hatchlings, breed new bloodlines and ride them.
+description='''Draconic Knight - six dragons, each with its own lair, its own breath weapon and its own way of being earned. Hatch the egg, tame the hatchling, then ride it.
 A NeoForge 1.21.1 continuation of Dragon Mounts: Legacy.'''
 [[dependencies.${mod_id}]]
     modId="neoforge"

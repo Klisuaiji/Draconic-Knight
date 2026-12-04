@@ -135,7 +135,7 @@ class DragonBreedProvider extends DatapackBuiltinEntriesProvider
                             immunities(context, DamageTypes.FALL),
                             Optional.empty(),
                             items(Items.COPPER_INGOT),
-                            1.05f, 2, TameableDragon.BASE_GROWTH_TIME);
+                            1.05f, TameableDragon.BASE_GROWTH_TIME);
         });
     }
 
@@ -144,11 +144,12 @@ class DragonBreedProvider extends DatapackBuiltinEntriesProvider
                                        int primaryColor, int secondaryColor, Optional<ParticleOptions> hatchParticles,
                                        Map<Holder<Attribute>, Double> attributes, List<Ability.Factory<? extends Ability>> abilities,
                                        List<Habitat> habitats, HolderSet<DamageType> immunities, Optional<Holder<SoundEvent>> ambientSound,
-                                       HolderSet<Item> tamingItems, float sizeModifier, int reproductionLimit, int growthTime)
+                                       HolderSet<Item> tamingItems, float sizeModifier, int growthTime)
     {
         context.register(id, new DragonBreed(primaryColor, secondaryColor, hatchParticles, attributes, abilities, habitats,
                 immunities, ambientSound, BuiltInLootTables.EMPTY, growthTime, HatchableEggBlock.DEFAULT_HATCH_CHANCE,
-                sizeModifier, tamingItems, BuiltInRegistries.ITEM.getOrCreateTag(ItemTags.FISHES), Either.left(reproductionLimit)));
+                sizeModifier, tamingItems, BuiltInRegistries.ITEM.getOrCreateTag(ItemTags.FISHES),
+                Either.right("config:" + id.location().getPath())));
     }
 
     private static HolderSet<Item> items(Item... entries)
